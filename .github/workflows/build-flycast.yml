@@ -1,0 +1,44 @@
+name: Build Flycast GLES2 (aarch64)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    # Match this container tag to your Armbian release (e.g., ubuntu:22.04 or ubuntu:24.04)
+    container:
+      image: ubuntu:24.04
+
+    steps:
+      - name: Install build dependencies
+        run: |
+          apt-get update && apt-get install -y \
+            build-essential cmake git ca-certificates \
+            libgles2-mesa-dev libgl1-mesa-dev zlib1g-dev libzip-dev libcurl4-openssl-dev
+
+      - name: Checkout Flycast source
+        uses: actions/checkout@v4
+        with:
+          repository: flyinghead/flycast
+          submodules: recursive
+
+      - name: Configure and Compile Flycast GLES2 Core
+        run: |
+          mkdir build && cd build
+          cmake .. \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DLIBRETRO=ON \
+            -DUSE_GLES2=ON \
+            -DUSE_GLES=OFF \
+            -DUSE_OPENGL=OFF \
+            -DUSE_VULKAN=OFF \
+            -DUSE_OPENMP=ON \
+            -DUSE_HOST_LIBZIP=ON
+          make -j$(nproc)
+
+      - name: Upload Core Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: flycast_gles2_aarch64
+          path: build/flycast_libretro.so
