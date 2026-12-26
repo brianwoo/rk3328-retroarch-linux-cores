@@ -18,6 +18,9 @@ jobs:
 
       - name: Checkout source
         uses: actions/checkout@v4
+        with:
+          repository: libretro/mupen64plus-libretro-nx
+          submodules: recursive
 
       - name: Compile GLES2 Core
         run: |
