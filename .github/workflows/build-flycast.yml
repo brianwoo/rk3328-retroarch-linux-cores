@@ -31,7 +31,7 @@ jobs:
             -DLIBRETRO=ON \
             -DUSE_GLES2=ON \
             -DUSE_GLES=OFF \
-            -DUSE_OPENGL=OFF \
+            -DUSE_OPENGL=ON \
             -DUSE_VULKAN=OFF \
             -DUSE_OPENMP=ON \
             -DUSE_HOST_LIBZIP=ON
